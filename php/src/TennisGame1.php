@@ -10,6 +10,7 @@ class TennisGame1 implements TennisGame
 
     private int $player2Score = 0;
 
+    private string $score = '';
 
     public function __construct(
         private string $player1Name,
@@ -37,44 +38,43 @@ class TennisGame1 implements TennisGame
     }
     public function getScore(): string
     {
-        $score = '';
         if ($this->player1Score === $this->player2Score) {
-            $score = $this->matchScore($this->player1Score);
+            $this->score = $this->matchScore($this->player1Score);
         } elseif ($this->player1Score >= 4 || $this->player2Score >= 4) {
             $minusResult = $this->player1Score - $this->player2Score;
             if ($minusResult === 1) {
-                $score = 'Advantage player1';
+                $this->score = 'Advantage player1';
             } elseif ($minusResult === -1) {
-                $score = 'Advantage player2';
+                $this->score = 'Advantage player2';
             } elseif ($minusResult >= 2) {
-                $score = 'Win for player1';
+                $this->score = 'Win for player1';
             } else {
-                $score = 'Win for player2';
+                $this->score = 'Win for player2';
             }
         } else {
             for ($i = 1; $i < 3; $i++) {
                 if ($i === 1) {
                     $tempScore = $this->player1Score;
                 } else {
-                    $score .= '-';
+                    $this->score .= '-';
                     $tempScore = $this->player2Score;
                 }
                 switch ($tempScore) {
                     case 0:
-                        $score .= 'Love';
+                        $this->score .= 'Love';
                         break;
                     case 1:
-                        $score .= 'Fifteen';
+                        $this->score .= 'Fifteen';
                         break;
                     case 2:
-                        $score .= 'Thirty';
+                        $this->score .= 'Thirty';
                         break;
                     case 3:
-                        $score .= 'Forty';
+                        $this->score .= 'Forty';
                         break;
                 }
             }
         }
-        return $score;
+        return $this->score;
     }
 }
