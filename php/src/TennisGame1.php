@@ -12,6 +12,12 @@ class TennisGame1 implements TennisGame
 
     private string $score = '';
 
+    private const SCOREVALUES = [
+        0 => 'Love-All',
+        1 => 'Fifteen-All',
+        2 => 'Thirty-All',
+    ];
+
     public function __construct(
         private string $player1Name,
         private string $player2Name
@@ -29,28 +35,31 @@ class TennisGame1 implements TennisGame
 
     private function matchScore(int $playerScore): string
     {
-        return match ($playerScore) {
-            0 => 'Love-All',
-            1 => 'Fifteen-All',
-            2 => 'Thirty-All',
-            default => 'Deuce',
-        };
+        return self::SCOREVALUES[$playerScore]  ?? 'Deuce';
+    }
+    private function caclulateMinusResult(): int
+    {
+        return $this->player1Score - $this->player2Score;
+    }
+    private function minusResult(int $minusResult): void
+    {
+        if($minusResult === 1) {
+            $this->score = 'Advantage player1';
+        } elseif($minusResult === -1) {
+            $this->score = 'Advantage player2';
+        } elseif($minusResult >= 2) {
+            $this->score = 'Win for player1';
+        } else {
+            $this->score = 'Win for player2';
+        }
     }
     public function getScore(): string
     {
         if ($this->player1Score === $this->player2Score) {
             $this->score = $this->matchScore($this->player1Score);
         } elseif ($this->player1Score >= 4 || $this->player2Score >= 4) {
-            $minusResult = $this->player1Score - $this->player2Score;
-            if ($minusResult === 1) {
-                $this->score = 'Advantage player1';
-            } elseif ($minusResult === -1) {
-                $this->score = 'Advantage player2';
-            } elseif ($minusResult >= 2) {
-                $this->score = 'Win for player1';
-            } else {
-                $this->score = 'Win for player2';
-            }
+            $minusResult = $this->caclulateMinusResult();
+            $this->minusResult($minusResult);
         } else {
             for ($i = 1; $i < 3; $i++) {
                 if ($i === 1) {
