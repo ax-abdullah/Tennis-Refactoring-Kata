@@ -10,6 +10,7 @@ class TennisGame1 implements TennisGame
 
     private int $player2Score = 0;
 
+
     public function __construct(
         private string $player1Name,
         private string $player2Name
@@ -25,16 +26,20 @@ class TennisGame1 implements TennisGame
         }
     }
 
+    private function matchScore(int $playerScore): string
+    {
+        return match ($playerScore) {
+            0 => 'Love-All',
+            1 => 'Fifteen-All',
+            2 => 'Thirty-All',
+            default => 'Deuce',
+        };
+    }
     public function getScore(): string
     {
         $score = '';
         if ($this->player1Score === $this->player2Score) {
-            $score = match ($this->player1Score) {
-                0 => 'Love-All',
-                1 => 'Fifteen-All',
-                2 => 'Thirty-All',
-                default => 'Deuce',
-            };
+            $score = $this->matchScore($this->player1Score);
         } elseif ($this->player1Score >= 4 || $this->player2Score >= 4) {
             $minusResult = $this->player1Score - $this->player2Score;
             if ($minusResult === 1) {
