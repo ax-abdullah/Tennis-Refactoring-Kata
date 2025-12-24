@@ -53,6 +53,23 @@ class TennisGame1 implements TennisGame
             $this->score = 'Win for player2';
         }
     }
+    private function calculateTempScore(int $tempScore): void
+    {
+        switch ($tempScore) {
+            case 0:
+                $this->score .= 'Love';
+                break;
+            case 1:
+                $this->score .= 'Fifteen';
+                break;
+            case 2:
+                $this->score .= 'Thirty';
+                break;
+            case 3:
+                $this->score .= 'Forty';
+                break;
+        }
+    }
     public function getScore(): string
     {
         if ($this->player1Score === $this->player2Score) {
@@ -68,20 +85,7 @@ class TennisGame1 implements TennisGame
                     $this->score .= '-';
                     $tempScore = $this->player2Score;
                 }
-                switch ($tempScore) {
-                    case 0:
-                        $this->score .= 'Love';
-                        break;
-                    case 1:
-                        $this->score .= 'Fifteen';
-                        break;
-                    case 2:
-                        $this->score .= 'Thirty';
-                        break;
-                    case 3:
-                        $this->score .= 'Forty';
-                        break;
-                }
+                $this->calculateTempScore($tempScore);
             }
         }
         return $this->score;
